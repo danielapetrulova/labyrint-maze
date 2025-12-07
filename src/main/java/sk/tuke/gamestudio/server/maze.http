@@ -1,0 +1,62 @@
+### Získanie skóre pre hru "maze"
+GET http://localhost:8080/api/score/maze
+
+
+### Pridanie skóre
+POST http://localhost:8080/api/score
+Content-Type: application/json
+
+{
+  "player": "tester",
+  "game": "maze",
+  "points": 100,
+  "playedAt": "2025-04-07T14:00:00"
+}
+
+
+### Reset skóre pre hru "maze"
+DELETE http://localhost:8080/api/score/reset/maze
+
+
+### Získanie komentárov pre hru "maze"
+GET http://localhost:8080/api/comment/maze
+
+
+### Pridanie komentára
+POST http://localhost:8080/api/comment
+Content-Type: application/json
+
+{
+  "player": "tester",
+  "game": "maze",
+  "comment": "Skvelá hra!",
+  "commentedAt": "2025-04-07T14:05:00"
+}
+
+
+### Reset komentárov pre hru "maze"
+DELETE http://localhost:8080/api/comment/reset/maze
+
+
+### Nastavenie hodnotenia
+POST http://localhost:8080/api/rating
+Content-Type: application/json
+
+{
+  "player": "tester",
+  "game": "maze",
+  "rating": 5,
+  "ratedAt": "2025-04-07T14:10:00"
+}
+
+
+### Získanie hodnotenia pre hráča "tester" a hru "maze"
+GET http://localhost:8080/api/rating/maze/tester
+
+
+### Získanie priemerného hodnotenia pre hru "maze"
+GET http://localhost:8080/api/rating/maze
+
+
+### Reset hodnotení pre hru "maze"
+DELETE http://localhost:8080/api/rating/reset/maze

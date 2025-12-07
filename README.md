@@ -1,79 +1,47 @@
-# Labyrint – Maze Game
-
-### 🎥 Video ukážka
+ODKAZ NA VIDEOZÁKLADNÁ LOGIKA HRY
 https://youtu.be/HOfUpu1USqI
 
----
 
-## 🧩 Základná logika hry
-Hra funguje na jednoduchom princípe: hráč sa objaví na náhodnom mieste v bludisku, pohybuje sa po dostupných cestách a jeho cieľom je nájsť dlaždicu **END**. Hráč nemôže prechádzať cez steny (**WALL**).  
-Herný stav sa neustále vyhodnocuje – hráč vyhrá, ak sa dostane do cieľa v časovom limite.  
-Ak čas vyprší, prehrá.
+Hra Labyrynt- Maze funguje na jednoduchom princípe: hráč sa dostane na náhodné pole v bludisku, v ktorom sa následne pohybuje a musí nájsť cestu do cieľa, pričom sa nedá prechádzať cez steny. Herný stav sa neustále vyhodnocuje a po dosiahnutí cieľa alebo vypršaní času sa hra ukončí. V prípade dosiahnutia cieľa v riadnom čase, hráč postupuje do ďalšieho levelu. V opačnom prípade, že ak čas uplynie hráč prehráva a musí ísť znova.
+SPÔSOB GENEROVANIA HERNÉHO POĽA
+Pri hre labyrint – maze, je pri generovaný herného poľa potrebné:
+1.	Náhodné vygenerované pole ( bludisko)
+      	Herné pole je reprezentované triedou Maze, ktorá obsahuje ktorý obsahuje dvojrozmerné pole dlaždíc (Tile[][]) . Pri inicializácii poľa sa náhodne vygeneruje šírka (width) a výška(height) bludiska, ktoré sa budú každým levelom zväčšovať
+      	Každá dlaždica (Tile) má typ (TileType), ktorý môže byť:
+      •	WALL – neprechodná prekážka
+      •	PATH – cesta, po ktorej sa hráč môže pohybovať
+      •	START – počiatočná pozícia hráča, ktorá je náhodne vygenerovaná
+      •	END – cieľová pozícia, kde hráč vyhráva
+      	Generovanie bludiska zabezpečuje metóda generate(), ktorá vytvorí náhodnú, ale schodnú cestu od START po END.
+      	Metóda isWall(x, y) umožňuje rýchlu kontrolu, či sa na daných súradniciach nachádza prekážka (WALL).
+      	Metóda getTile(x, y) slúži na získanie informácií o konkrétnej dlaždici, čo je užitočné pri vykresľovaní aj pri kontrole stavu hry.
+      SPÔSOB OVEROVANIA STAVOV HRY
+      	Po každom ťahu v hre labyrint – maze sa kontroluje, či je hra prehratá, vyhratá alebo pokračuje. Hra môže mať tri stavy (GameState):
+1.	PLAYING – Hra prebieha, hráč sa môže pohybovať
+2.	WON – Hráč sa dostal na cieľovú dlaždicu (END)
+3.	LOST – Hra skončila neúspešne, ak:
+      •	Vypršal čas (časovač Timer), ktorý sa aktualizuje priebežne
+      Po každom pohybe hráča (Player.move(Direction)) sa volá metóda Game.update(), ktorá:
+1.	Skontroluje, či hráč dosiahol END → hráč vyhráva (state = WON).
+2.	Ak hráčovi vypršal čas → hra končí (state = LOST)
+3.	Inak hra pokračuje (state = PLAYING).
+      SPÔSOB PRECHODU MEDZI STAVMI DLAŽDÍC A ŤAHY HRÁČA
+      	Hráč (Player) sa pohybuje po bludisku a môže vykonávať nasledovné akcie / ťahy:
+      •	Pohyb hore (UP)
+      •	Pohyb  dole (DOWN)
+      •	Pohyb  doľava (LEFT)
+      •	Pohyb  doprava (RIGHT)
+      	Všetky pohyby vie vykonať ak nie je v ceste WALL.
+      	Pohyb sa realizuje metódou move(direction), ktorá skontroluje, či cieľová dlaždica nie je WALL.
+      	Ak je pohyb možný, hráčova pozícia sa aktualizuje (x, y).
+      	Ak hráč dosiahne END, hra sa označí ako vyhraná (GameState.WON).
+      	Ak sa hráč nemôže nikam pohnúť (vypršal čas), hra sa označí ako prehratá (GameState.LOST).
 
----
+CELKOVÁ LOGIKA HRY
+1.	Používateľ ovláda hráča prostredníctvom rozhrania, ktoré spracováva vstupy
+2.	Každý pohyb hráča vyvolá aktualizáciu hry (Game.update()), kde sa skontroluje:
+      a.	Či je pohyb platný (isWall(x, y)).
+      b.	Či hra dospela do koncového stavu (isFinished()).
+3.	Časovač (Timer) meria, ako dlho hráč hrá, a keď čas uplynie hra sa končí – hráč prehráva
+4.	Používateľ vidí stav hry v reálnom čase ktoré zobrazí bludisko, pozíciu hráča a čas hry.
 
-## 🗺️ Generovanie herného poľa
-Bludisko je reprezentované triedou `Maze`, ktorá obsahuje dvojrozmerné pole `Tile[][]`.  
-
-### Každá dlaždica má typ:
-- **WALL** – neprechodná prekážka  
-- **PATH** – voľná cesta  
-- **START** – náhodná počiatočná pozícia hráča  
-- **END** – cieľ, ktorý hráč musí nájsť  
-
-### Hlavné metódy:
-- `generate()` – náhodne vytvorí schodnú cestu od START po END  
-- `isWall(x, y)` – kontrola, či je na pozícii prekážka  
-- `getTile(x, y)` – vráti informácie o konkrétnej dlaždici  
-
----
-
-## 🎮 Herné stavy (GameState)
-Hra môže byť v jednom z troch stavov:
-
-- **PLAYING** – hráč sa pohybuje  
-- **WON** – dosiahol END  
-- **LOST** – vypršal čas  
-
-Po každom pohybe hráča sa volá `Game.update()`, ktorá:
-
-1. Skontroluje, či hráč dosiahol END → **WON**  
-2. Skontroluje čas → ak vypršal → **LOST**  
-3. Inak hra pokračuje  
-
----
-
-## 🧍‍♂️ Pohyb hráča
-Hráč (`Player`) sa môže pohybovať v štyroch smeroch:
-
-- UP  
-- DOWN  
-- LEFT  
-- RIGHT  
-
-Pohyb je povolený iba vtedy, ak cieľová dlaždica nie je **WALL**.  
-Metóda `move(direction)` aktualizuje pozíciu hráča.
-
----
-
-## 🔄 Herný cyklus
-Každý pohyb hráča spôsobí volanie `Game.update()`, ktorá kontroluje:
-
-- platnosť pohybu  
-- ukončenie hry  
-- priebeh časovača  
-
-Bludisko, pozícia hráča a čas sú zobrazované v reálnom čase.
-
----
-
-## 📌 Zhrnutie
-Táto hra demonštruje:
-
-- prácu s náhodným generovaním bludiska  
-- implementáciu herných stavov  
-- spracovanie vstupov hráča  
-- základný herný cyklus  
-- objektovo orientovaný návrh v Jave  
-
-Projekt vznikol v rámci semestrálneho zadania.

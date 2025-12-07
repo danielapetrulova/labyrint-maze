@@ -1,0 +1,112 @@
+/* === ZÁKLADNÉ POZADIE === */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #e0ffe0, #b3ffcc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === HLAVNÉ OKNO === */
+.game-window {
+    background-color: #ffffffdd;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+/* === NADPIS === */
+.menu-box h2 {
+    color: #2e8b57;
+    margin-bottom: 25px;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+/* === TLAČIDLÁ NA VÝBER FORMULÁRA === */
+.form-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.form-toggle button {
+    padding: 10px 18px;
+    font-size: 15px;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.form-toggle button:hover {
+    background-color: #246b44;
+    transform: scale(1.05);
+}
+
+/* === FORMULÁRE === */
+.form-box {
+    display: none;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 90%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 2px solid #2e8b57;
+    border-radius: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #1f6d43;
+    box-shadow: 0 0 4px #a2f0b8;
+}
+
+form button {
+    margin-top: 15px;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #246b44;
+}
+
+/* === SPÄTNÉ TLAČIDLO === */
+.back-button {
+    margin-top: 20px;
+    background-color: #aaa;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #888;
+}

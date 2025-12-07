@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>Prihlásenie alebo Registrácia</title>
+  <link rel="stylesheet" href="/css/login.css">
+  <style>
+    .error-message {
+      color: red;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="game-window">
+  <div class="menu-box">
+    <h2 id="form-title">🔑 Prihlásenie alebo Registrácia</h2>
+
+    <!-- Výber tlačidiel -->
+    <div id="toggle-buttons" class="form-toggle">
+      <button onclick="showForm('login')">🔐 Prihlásiť sa</button>
+      <button onclick="showForm('register')">📝 Zaregistrovať sa</button>
+    </div>
+
+    <!-- Prihlasovací formulár -->
+    <div id="login-form" class="form-box">
+      <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Používateľské meno" required><br>
+        <input type="password" name="password" placeholder="Heslo" required><br>
+        <div id="login-error" class="error-message" style="display: none;">
+          Nesprávne meno alebo heslo.
+        </div>
+        <button type="submit">Prihlásiť sa</button>
+      </form>
+    </div>
+
+    <!-- Registračný formulár -->
+    <div id="register-form" class="form-box">
+      <form action="/register" method="post">
+        <input type="text" name="username" placeholder="Zvoľ si meno" required><br>
+        <input type="password" name="password" placeholder="Zvoľ si heslo" required><br>
+        <div id="register-error" class="error-message" style="display: none;">
+          Toto meno je už obsadené.
+        </div>
+        <button type="submit">Zaregistrovať sa</button>
+      </form>
+
+    </div>
+
+    <!-- Späť na výber medzi hosťom a prihlásením -->
+    <div style="margin-top: 25px;">
+      <a href="/maze?command=intro" class="back-button">🔙 Späť</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showForm(type) {
+    document.getElementById('toggle-buttons').style.display = 'none';
+    document.getElementById('login-form').style.display = (type === 'login') ? 'block' : 'none';
+    document.getElementById('register-form').style.display = (type === 'register') ? 'block' : 'none';
+
+    const title = document.getElementById('form-title');
+    title.textContent = type === 'login' ? "🔐 Prihlásenie" : "📝 Registrácia";
+  }
+
+  function goBack() {
+    document.getElementById('form-title').textContent = "🔑 Prihlásenie alebo Registrácia";
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('register-form').style.display = 'none';
+    document.getElementById('toggle-buttons').style.display = 'flex';
+  }
+
+  // Načítanie chýb z URL
+  window.onload = function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('error')) {
+      showForm('login');
+      document.getElementById('login-error').style.display = 'block';
+    } else if (params.has('registerError')) {
+      showForm('register');
+      document.getElementById('register-error').style.display = 'block';
+    }
+  };
+</script>
+</body>
+</html>

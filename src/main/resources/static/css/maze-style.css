@@ -1,0 +1,190 @@
+/* === ZÁKLADNÉ ROZLOŽENIE === */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #e0ffe0, #b3ffcc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === HLAVNÉ OKNO HRY === */
+.game-window {
+    background-color: #ffffffdd;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    text-align: center;
+    max-height: 90vh;
+    max-width: 90vw;
+    overflow: hidden;
+}
+
+/* === TLAČIDLÁ === */
+.menu-button {
+    display: block;
+    margin: 12px auto;
+    padding: 12px 24px;
+    font-size: 16px;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.menu-button:hover {
+    background-color: #246b44;
+}
+
+/* === HLAVNÝ NADPIS (zmizne po 5s) === */
+.intro-box {
+    padding: 30px;
+    font-family: monospace;
+    font-size: 14px;
+    color: #2e8b57;
+    text-align: center;
+    background-color: #ffffffee;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    animation: zoomFadeInOut 5s ease-in-out forwards;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+@keyframes zoomFadeInOut {
+    0%   { opacity: 0; transform: scale(0.5); }
+    40%  { opacity: 1; transform: scale(1.05); }
+    80%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* === DRUHÝ NADPIS (statický) === */
+.ascii-login {
+    font-family: monospace;
+    white-space: pre;
+    font-size: 16px;
+    line-height: 1.3;
+    color: #155d34;
+    text-align: center;
+    margin: 2em auto 1em auto;
+}
+
+/* === PRIHLÁSENIE / GUEST TLAČIDLÁ === */
+.login-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2em;
+}
+
+.login-options .menu-button {
+    margin: 10px;
+    padding: 12px 30px;
+    font-size: 18px;
+}
+
+/* === HLAVIČKA / HUD počas hry === */
+.hud {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* === MAZE === */
+.maze-grid pre {
+    font-size: 16px;
+    line-height: 18px;
+    margin: 20px 0;
+}
+
+.info-box p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2e8b57;
+    margin: 10px 0;
+}
+
+/* === FORMULÁRE === */
+input[type="text"], input[type="number"], textarea {
+    padding: 10px;
+    margin: 10px 0;
+    width: 80%;
+    max-width: 300px;
+    border: 2px solid #2e8b57;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+textarea {
+    height: 100px;
+    resize: none;
+}
+
+form button {
+    margin-top: 15px;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #246b44;
+}
+
+/* === TABUĽKA === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+    font-size: 16px;
+}
+
+th {
+    background-color: #dfffe0;
+    color: #2e8b57;
+    font-weight: bold;
+}
+
+/* === SKRÝVANIE PRVKOV === */
+.hidden {
+    display: none;
+}
+.back-button-small {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 16px;
+    font-size: 14px;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.back-button-small:hover {
+    background-color: #246b44;
+}
+
+
